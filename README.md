@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vinyl Records – Ana Molinari
 
-## Getting Started
+## Overview
+Technical case developed for the **Frontend Developer position**.  
+This project simulates a vinyl record store with dynamic category filters, responsive layout and clean component structure using **Next.js** and **TypeScript**.
 
-First, run the development server:
+---
 
+## Tech Stack
+- **Next.js 15** with App Router  
+- **TypeScript**  
+- **CSS Modules** (mobile-first approach)  
+- **React Hooks** for state management  
+- **Storybook 9** for UI documentation  
+
+---
+
+## Features
+- Multi-category filter with intersection logic (`every()`)  
+- “Clear Filters” button resets both state and UI  
+- “Not Found” component with contextual feedback  
+- Responsive grid (`auto-fit, minmax()`)  
+- Global Header and Footer  
+- Clean, accessible, mobile-first design  
+
+---
+
+## Component Preview
+
+| Component | Description | 
+|------------|--------------|
+| **ProductCard** | Displays album cover, name, price and categories 
+| **CategoryFilter** | Dynamic filter with multi-selection 
+| **NotFound** | Shown when no product matches selected categories 
+
+---
+
+## Storybook
+
+The Storybook documents the main UI component:
+
+- `ProductCard` → Default & MultipleCategories variants
+
+### Run Storybook
 ```bash
+npm run storybook
+
+Open: http://localhost:6006
+```
+### Run the App
+Install dependencies and start the development server:
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+Then open: http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Technical Decisions
+- Mobile-first grid with automatic scaling from 1 to 3 columns
+- State lifting: page-level control of category selection
+- No UI libraries: pure CSS Modules and custom fonts
+- Simplicity first: clean, maintainable code for real-world scaling
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Author
+**Ana Molinari**  
+[Portfolio](https://www.anamolinari.dev)  
+[LinkedIn](https://www.linkedin.com/in/anahmolinari/)  
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
