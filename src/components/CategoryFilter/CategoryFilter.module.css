@@ -1,0 +1,46 @@
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 16px 0;
+  gap: 8px;
+}
+
+.tag {
+  padding: 4px 12px;
+  border: 1px solid rgba(18, 18, 18, 0.1);
+  border-radius: 500px;
+
+  font-family: var(--font-geist-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: rgba(18, 18, 18, 100);
+  letter-spacing: -0.02em;
+
+  background-color: #fff;
+
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
+}
+
+.tag:hover {
+  background-color: #f6f7f9;
+}
+
+.active {
+  background-color: #0093fd;
+  border: 1px solid #0093fd;
+  color: #fff;
+}
+
+.active:hover {
+  background-color: #0286e5;
+  border: 1px solid #0286e5;
+  color: #fff;
+}

@@ -1,95 +1,57 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
 import styles from "./page.module.css";
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+import { products } from "@/data/products";
+import { ProductList } from "@/components/ProductList/ProductList";
+import { CategoryFilter } from "@/components/CategoryFilter/CategoryFilter";
+import { NotFound } from "@/components/NotFound/NotFound";
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+export default function Home() {
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+
+  const categories = Array.from(new Set(products.flatMap((p) => p.category)));
+
+  const filteredProducts =
+    selectedCategories.length === 0
+      ? products
+      : products.filter((p) =>
+          selectedCategories.every((cat) => p.category.includes(cat))
+        );
+
+  return (
+    <main className={styles.page}>
+      <div className={styles.content}>
+        <h1 className={styles.title}>Vinyl Records</h1>
+
+        <CategoryFilter
+          categories={categories}
+          onSelectCategory={setSelectedCategories}
+        />
+
+        <div className={styles.resultsBar}>
+          <p className={styles.resultsText}>
+            {selectedCategories.length === 0
+              ? "All Vinyls"
+              : `Results for ${selectedCategories.join(", ")}`}
+          </p>
+
+          <p className={styles.resultsText}>
+            {filteredProducts.length}{" "}
+            {filteredProducts.length === 1 ? "item" : "items"}
+          </p>
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+
+        {filteredProducts.length === 0 ? (
+          <NotFound
+            category={selectedCategories}
+            onClearFilters={() => setSelectedCategories([])}
           />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        ) : (
+          <ProductList products={filteredProducts} />
+        )}
+      </div>
+    </main>
   );
 }
